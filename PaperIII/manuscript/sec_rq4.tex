@@ -1,0 +1,17 @@
+\subsection{RQ4: Scalability}
+\label{sec:rq4}
+\Cref{fig:latency} reports wall-clock latency on an otherwise idle \nLatThreads-vCPU cloud
+server (\nLatCPU). The
+closed-form monitor (deficiency and margin) takes $\nLatCFThousand$\,ms at $N=1000$ and
+$\nLatCFHundredK$\,ms at $N=10^5$. The greedy nested projection takes $\nLatGNPThousand$\,ms
+at $N=1000$ and $\nLatGNPHundredK$\,ms at $N=10^5$. The exact lexicographic projection
+(Hungarian) is the costly component: $\nLatHunTwelve$\,ms for our 12-aircraft fleets, but
+$\nLatHunThousand$\,ms at $N=1000$ and $\nLatHunTwoK$\,ms at $N=2000$. Generic
+Hopcroft--Karp matching takes $\nLatHKTenK$\,ms at $N=10^4$. Against the
+$\nDtMax$\,s epoch of \cref{thm:predict}, the exact layer is real-time up to the largest
+size we timed ($N=2000$), and the greedy layer beyond $10^5$. Beyond the exact layer's range,
+the value and agreement parts of \cref{thm:proj}(ii) must be dropped or approximated, while
+the cardinality guarantee is retained.
+
+\floatinput{fig_latency}
+
